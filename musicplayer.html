@@ -1,0 +1,175 @@
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>🎵 Gliterz Music Player</title>
+  <style>
+    body {
+      margin: 0;
+      padding: 0;
+      font-family: Arial, sans-serif;
+      background-color: #1e3c72;
+      color: white;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+
+    h1 {
+      margin-top: 20px;
+      font-size: 30px;
+    }
+
+    .player {
+      background-color: #2b3a67;
+      padding: 20px;
+      border-radius: 10px;
+      text-align: center;
+      width: 320px;
+    }
+
+    #song-title {
+      font-size: 22px;
+      margin: 10px 0;
+    }
+
+    #song-artist {
+      font-size: 16px;
+      margin-bottom: 20px;
+    }
+
+    audio {
+      width: 100%;
+      margin-bottom: 20px;
+      border-radius: 8px;
+    }
+
+    .controls button {
+      padding: 10px 20px;
+      margin: 5px;
+      border: none;
+      border-radius: 5px;
+      background-color: #104e8b;
+      color: white;
+      cursor: pointer;
+    }
+
+    .controls button:hover {
+      background-color: #1e90ff;
+    }
+
+    ul {
+      list-style-type: none;
+      padding: 0;
+      margin: 20px 0 0;
+    }
+
+    li {
+      padding: 10px;
+      margin: 5px 0;
+      background-color: #2b3a67;
+      border-radius: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+
+    li:hover {
+      background-color: #1e90ff;
+    }
+
+    li.active {
+      background-color: #104e8b;
+    }
+
+  </style>
+</head>
+<body>
+
+  <h1>🎵 Gliterz Music Player</h1>
+
+  <div class="player">
+    <h2 id="song-title">Alaporan Thamizhan</h2>
+    <p id="song-artist">A.R. Rahman, Karthik</p>
+
+    <audio id="audio" controls>
+      <source src="songs/alaporan-thamizhan.mp3" type="audio/mpeg">
+      Your browser does not support audio.
+    </audio>
+
+    <div class="controls">
+      <button id="prev">Prev</button>
+      <button id="play">Play</button>
+      <button id="next">Next</button>
+    </div>
+  </div>
+
+  <ul id="playlist">
+    <li class="active" data-src="songs/alaporan-thamizhan.mp3" data-title="Alaporan Thamizhan" data-artist="A.R. Rahman, Karthik">Alaporan Thamizhan</li>
+    <li data-src="songs/enjoy-enjaami.mp3" data-title="Mogathirai" data-artist="Pradeep Kumar">Mogathirai</li>
+    <li data-src="songs/kutty-story.mp3" data-title="Kutty Story" data-artist="Anirudh Ravichander, Thalapathy Vijay">Kutty Story</li>
+    <li data-src="songs/hukum.mp3" data-title="Hukum" data-artist="Anirudh Ravichander">Hukum</li>
+    <li data-src="songs/kannane-kanne.mp3" data-title="Kannane Kanne" data-artist="Sid Sriram">Kannane Kanne</li>
+  </ul>
+
+  <script>
+    var audio = document.getElementById("audio");
+    var playlist = document.getElementById("playlist");
+    var items = playlist.getElementsByTagName("li");
+    var title = document.getElementById("song-title");
+    var artist = document.getElementById("song-artist");
+    var playBtn = document.getElementById("play");
+    var nextBtn = document.getElementById("next");
+    var prevBtn = document.getElementById("prev");
+    var currentIndex = 0;
+
+    function playSong(index) {
+      for (var i = 0; i < items.length; i++) {
+        items[i].classList.remove("active");
+      }
+      items[index].classList.add("active");
+
+      audio.src = items[index].getAttribute("data-src");
+      title.textContent = items[index].getAttribute("data-title");
+      artist.textContent = items[index].getAttribute("data-artist");
+      audio.play();
+      playBtn.textContent = "Pause";
+      currentIndex = index;
+    }
+
+    for (let i = 0; i < items.length; i++) {
+      items[i].addEventListener("click", function () {
+        playSong(i);
+      });
+    }
+
+    playBtn.addEventListener("click", function () {
+      if (audio.paused) {
+        audio.play();
+        playBtn.textContent = "Pause";
+      } else {
+        audio.pause();
+        playBtn.textContent = "Play";
+      }
+    });
+
+    nextBtn.addEventListener("click", function () {
+      currentIndex++;
+      if (currentIndex >= items.length) currentIndex = 0;
+      playSong(currentIndex);
+    });
+
+    prevBtn.addEventListener("click", function () {
+      currentIndex--;
+      if (currentIndex < 0) currentIndex = items.length - 1;
+      playSong(currentIndex);
+    });
+  </script>
+
+</body>
+</html>
+
